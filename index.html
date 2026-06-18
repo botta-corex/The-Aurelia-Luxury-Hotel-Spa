@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Aurelia | Luxury Hotel & Spa</title>
+    <meta name="description" content="Experience unparalleled architectural granduer and bespoke hospitality at The Aurelia.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold-primary: #c5a880;
+            --gold-hover: #b39366;
+            --font-editorial: 'Cormorant Garamond', serif;
+            --font-sans: 'Montserrat', sans-serif;
+            --transition-luxury: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        body {
+            font-family: var(--font-sans);
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+
+        h1, h2, h3, h4, .editorial-font {
+            font-family: var(--font-editorial);
+            letter-spacing: 1px;
+        }
+
+        /* Luxury Hero Setup with Parallex Feel */
+        .hero-banner {
+            position: relative;
+            background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.55)), 
+                        url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1600&q=80') no-repeat center center/cover;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            color: white;
+        }
+
+        /* Gold Variant Elements */
+        .btn-gold {
+            background-color: var(--gold-primary);
+            color: #fff;
+            border: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: var(--transition-luxury);
+        }
+        .btn-gold:hover, .btn-gold:focus {
+            background-color: var(--gold-hover);
+            color: #fff;
+        }
+        .btn-outline-gold {
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-primary);
+            background: transparent;
+            transition: var(--transition-luxury);
+        }
+        .btn-outline-gold:hover {
+            background-color: var(--gold-primary);
+            color: white;
+        }
+
+        /* Premium Room Card Elevation Effects */
+        .room-card {
+            border: none;
+            overflow: hidden;
+            transition: var(--transition-luxury);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+        }
+        .room-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(197, 168, 128, 0.15);
+        }
+        .room-img-container {
+            overflow: hidden;
+            position: relative;
+        }
+        .room-card img {
+            transition: var(--transition-luxury);
+        }
+        .room-card:hover img {
+            transform: scale(1.06);
+        }
+
+        /* Customized Form Fields */
+        .form-control, .form-select {
+            border-radius: 0;
+            padding: 12px;
+            border-color: #e0e0e0;
+        }
+        [data-bs-theme="dark"] .form-control, [data-bs-theme="dark"] .form-select {
+            border-color: #333;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: var(--gold-primary);
+            box-shadow: none;
+        }
+
+        /* Theme Configurations adjustments */
+        [data-bs-theme="dark"] {
+            --gold-primary: #dfc39a;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top bg-body border-bottom shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex flex-column align-items-center" href="#" onclick="resetSuiteSearch()">
+                <span class="fs-2 fw-bold text-uppercase tracking-wider mb-0" style="font-family: var(--font-editorial);">The Aurelia</span>
+                <span class="small text-uppercase font-monospace tracking-widest text-muted" style="font-size: 0.6rem; letter-spacing: 3px;">Resort & Spa</span>
+            </a>
+            
+            <div class="d-flex align-items-center ms-auto">
+                <button class="btn btn-link nav-link me-3 p-2" id="themeToggleBtn" onclick="toggleLuxuryTheme()" aria-label="Toggle display palette">
+                    <i id="themeIcon" class="fa-solid fa-moon fs-5"></i>
+                </button>
+                <a href="#directorySection" class="btn btn-gold px-4 py-2 d-none d-sm-inline-block text-uppercase btn-sm tracking-wider">Reserve</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-banner">
+        <div class="container text-center">
+            <span class="text-uppercase tracking-widest text-white mb-2 d-block" style="font-size: 0.8rem; letter-spacing: 5px;">A Sanctuary of Elegance</span>
+            <h1 class="display-2 fw-bold text-white mb-4">Refined Luxury For The Modern Connoisseur</h1>
+            <p class="lead mx-auto mb-5 text-light opacity-90 d-none d-md-block" style="max-width: 650px;">
+                Nestled seamlessly into the Mediterranean coast, discover immersive architectural masterpieces paired with bespoke signature world-class white-glove hospitality services.
+            </p>
+            <a href="#searchContainer" class="btn btn-gold btn-lg px-5 py-3 text-uppercase tracking-wider rounded-0">Explore Suites</a>
+        </div>
+    </header>
+
+    <section class="container mt-n5 position-relative" id="searchContainer" style="z-index: 20; top: -40px;">
+        <div class="card p-4 shadow border-0 bg-body rounded-0">
+            <form id="searchRoomsForm" class="row g-3 align-items-end" onsubmit="executeRoomFilter(event)">
+                <div class="col-md-3">
+                    <label class="form-label text-uppercase small text-muted fw-bold">Arrival Date</label>
+                    <input type="date" class="form-control" id="searchCheckIn" required>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label text-uppercase small text-muted fw-bold">Departure Date</label>
+                    <input type="date" class="form-control" id="searchCheckOut" required>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label text-uppercase small text-muted fw-bold">Guests Occupancy</label>
+                    <select class="form-select" id="searchGuests">
+                        <option value="1">1 Guest</option>
+                        <option value="2" selected>2 Guests</option>
+                        <option value="4">4 Guests</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-gold w-100 py-3 text-uppercase tracking-wider">Check Availability</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <main class="container my-5" id="directorySection">
+        <div class="text-center mb-5">
+            <span class="text-uppercase tracking-widest text-muted small d-block mb-1">Our Sanctuaries</span>
+            <h2 class="display-4 fw-bold">Exceptional Living Spaces</h2>
+            <div class="mx-auto bg-gold-primary mt-2" style="width: 60px; height: 2px; background-color: var(--gold-primary);"></div>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" id="suiteGrid">
+            </div>
+
+        <div id="searchEmptyState" class="text-center py-5 d-none">
+            <i class="fa-solid fa-hotel display-4 text-muted mb-3"></i>
+            <h4 class="fw-semibold">No Available Accommodations Found</h4>
+            <p class="text-muted mb-4">No individual suites meet your exact selection criteria. Try altering your range metrics.</p>
+            <button class="btn btn-outline-gold px-4 py-2" onclick="resetSuiteSearch()">Clear Search Query Constraints</button>
+        </div>
+    </main>
+
+    <div class="modal fade" id="roomDetailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 rounded-0" id="roomModalDetailsWrapper">
+                </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="bookingModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-0">
+                <div class="modal-header border-0 bg-dark text-white p-4">
+                    <h5 class="modal-title h4 text-uppercase tracking-wider">Complete Reservation</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="reservationValidationForm" class="needs-validation" onsubmit="processBookingForm(event)" novalidate>
+                    <div class="modal-body p-4">
+                        <input type="hidden" id="bookingSelectedRoomId">
+                        
+                        <div class="p-3 bg-body-tertiary mb-4 border border-light-subtle">
+                            <h6 class="fw-bold text-uppercase small text-muted tracking-wider mb-2">Selected Sanctuary:</h6>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-semibold" id="summaryRoomName">-</span>
+                                <span class="fw-bold text-primary" id="summaryRoomPrice">-</span>
+                            </div>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label small text-uppercase fw-semibold">Full Name *</label>
+                                <input type="text" class="form-control" id="guestName" placeholder="e.g., Alexander Mercer" required>
+                                <div class="invalid-feedback">Please input your legal name framework parameters.</div>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small text-uppercase fw-semibold">Email Address *</label>
+                                <input type="email" class="form-control" id="guestEmail" placeholder="e.g., alex@mercer.com" required>
+                                <div class="invalid-feedback">A valid communication routing address infrastructure email is requested.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small text-uppercase fw-semibold">Check-In *</label>
+                                <input type="date" class="form-control" id="bookCheckIn" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small text-uppercase fw-semibold">Check-Out *</label>
+                                <input type="date" class="form-control" id="bookCheckOut" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 p-4 pt-0">
+                        <button type="button" class="btn btn-light rounded-0 w-100 mb-2 py-2 text-uppercase tracking-wider" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-gold rounded-0 w-100 py-3 text-uppercase tracking-wider">Confirm Luxury Stay</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white py-5 mt-5 border-top border-secondary">
+        <div class="container text-center">
+            <h3 class="editorial-font text-uppercase mb-3 tracking-widest fs-3">The Aurelia</h3>
+            <p class="small text-muted mb-4" style="letter-spacing: 2px;">MONACO &bull; AMALFI &bull; MALDIVES</p>
+            <hr class="bg-secondary opacity-25 max-width mx-auto mb-4" style="max-width: 300px;">
+            <p class="mb-1 small opacity-75">&copy; 2026 The Aurelia Collection Group. All Luxury Domains Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Room Domain Dataset Matrix array
+        const SUITES_INVENTORY = [
+            { id: 1, name: "Riviera Horizon Suite", basePrice: 450, capacity: 2, image: "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=600&q=80", features: ["Ocean View", "Private Balcony", "King Bed", "Espresso Bar"], desc: "Encompassed by panoramic Floor-to-ceiling glass panel windows facing the ocean waves, this is a masterpiece designed for total coastal luxury integration." },
+            { id: 2, name: "Aurelia Sanctuary Villa", basePrice: 850, capacity: 4, image: "https://images.unsplash.com/photo-1582719508461-905c673771fd?w=600&q=80", features: ["Infinity Plunge Pool", "Bespoke Butler Service", "2 Bedrooms", "Private Garden"], desc: "Our ultimate signature residential stay experience. Featuring fully private lounge outdoor living configurations paired with 24/7 internal butler routing networks." },
+            { id: 3, name: "Opulent Loft Chamber", basePrice: 320, capacity: 2, image: "https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=600&q=80", features: ["Marble Bathing Suite", "Smart Controls", "High Ceilings", "Wine Humidor"], desc: "A cozy inner urban historic courtyard layout space featuring timeless artisanal classic woodwork accents coupled with modern state of the art control panels." }
+        ];
+
+        let detailsModalInstance = null;
+        let bookingModalInstance = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initSystemTheme();
+            renderSuites(SUITES_INVENTORY);
+            initializeDatesFormConstraints();
+            
+            detailsModalInstance = new bootstrap.Modal(document.getElementById('roomDetailModal'));
+            bookingModalInstance = new bootstrap.Modal(document.getElementById('bookingModal'));
+        });
+
+        // 1. DATA PRESENTATION LAYER (DOM GEN ROUTINES)
+        function renderSuites(list) {
+            const grid = document.getElementById('suiteGrid');
+            const emptyState = document.getElementById('searchEmptyState');
+            grid.innerHTML = "";
+
+            if (list.length === 0) {
+                emptyState.classList.remove('d-none');
+                return;
+            }
+            emptyState.classList.add('d-none');
+
+            list.forEach(suite => {
+                const amenitiesBadges = suite.features.slice(0,3).map(f => `<span class="badge bg-body-tertiary text-body-secondary border me-1 mb-1 font-monospace" style="font-size:0.65rem;">${f}</span>`).join('');
+                
+                const suiteCardHtml = `
+                    <div class="col">
+                        <div class="card h-100 room-card rounded-0 bg-body">
+                            <div class="room-img-container">
+                                <img src="${suite.image}" class="card-img-top rounded-0 object-fit-cover" alt="${suite.name}" style="height: 250px;">
+                            </div>
+                            <div class="card-body d-flex flex-column p-4">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h3 class="card-title h4 fw-bold mb-0 text-uppercase tracking-wide">${suite.name}</h3>
+                                </div>
+                                <p class="text-muted small text-truncate mb-3">${suite.desc}</p>
+                                <div class="mb-4 d-flex flex-wrap">${amenitiesBadges}</div>
+                                <div class="mt-auto d-flex align-items-center justify-content-between pt-3 border-top">
+                                    <div>
+                                        <span class="small text-muted text-uppercase tracking-wider block d-block" style="font-size:0.6rem;">From</span>
+                                        <span class="fs-4 fw-bold text-success">$${suite.basePrice}</span><span class="text-muted small"> / Night</span>
+                                    </div>
+                                    <button class="btn btn-outline-gold rounded-0 text-uppercase tracking-wider btn-sm px-3 py-2" onclick="openSuiteDetails(${suite.id})">Details</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.insertAdjacentHTML('beforeend', suiteCardHtml);
+            });
+        }
+
+        // 2. SEARCH & DYNAMIC FILTER SYSTEM
+        function executeRoomFilter(e) {
+            e.preventDefault();
+            const requestedGuests = parseInt(document.getElementById('searchGuests').value);
+            
+            // Simple architectural matching logic filter parameters array mapping
+            const matchedSuites = SUITES_INVENTORY.filter(suite => suite.capacity >= requestedGuests);
+            renderSuites(matchedSuites);
+            
+            document.getElementById('directorySection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetSuiteSearch() {
+            document.getElementById('searchRoomsForm').reset();
+            initializeDatesFormConstraints();
+            renderSuites(SUITES_INVENTORY);
+        }
+
+        function initializeDatesFormConstraints() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('searchCheckIn').min = today;
+            document.getElementById('searchCheckOut').min = today;
+            document.getElementById('bookCheckIn').min = today;
+            document.getElementById('bookCheckOut').min = today;
+        }
+
+        // 3. SUITE OVERLAY DETAILS DRAWER 
+        function openSuiteDetails(id) {
+            const suite = SUITES_INVENTORY.find(s => s.id === id);
+            if (!suite) return;
+
+            const targetWrapper = document.getElementById('roomModalDetailsWrapper');
+            const featuresList = suite.features.map(f => `<li class="col-6 mb-2 small"><i class="fa-solid fa-circle-check text-success me-2"></i>${f}</li>`).join('');
+
+            targetWrapper.innerHTML = `
+                <div class="modal-header border-0 p-4">
+                    <h5 class="modal-title h3 text-uppercase tracking-wide fw-bold">${suite.name}</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 pt-0">
+                    <div class="row g-4">
+                        <div class="col-lg-6">
+                            <img src="${suite.image}" class="img-fluid object-fit-cover w-100 shadow-sm" alt="${suite.name}" style="max-height: 350px;">
+                        </div>
+                        <div class="col-lg-6 d-flex flex-column justify-content-between">
+                            <div>
+                                <h4 class="text-success fw-bold mb-3">$${suite.basePrice}<span class="fs-6 text-muted font-monospace fw-normal"> / Night</span></h4>
+                                <p class="text-muted small line-height-lg">${suite.desc}</p>
+                                <hr class="my-3 opacity-25">
+                                <h6 class="text-uppercase tracking-wider small fw-bold mb-2">Suite Refinements:</h6>
+                                <ul class="list-unstyled row g-0 p-0 mb-0">${featuresList}</ul>
+                            </div>
+                            <button class="btn btn-gold w-100 py-3 mt-4 text-uppercase tracking-wider rounded-0" onclick="triggerBookingPipeline(${suite.id})">Book Sanctuary Space</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            detailsModalInstance.show();
+        }
+
+        // 4. STEP RESERVATION VALIDATOR PROCESSING ENGINE
+        function triggerBookingPipeline(id) {
+            const suite = SUITES_INVENTORY.find(s => s.id === id);
+            if (!suite) return;
+
+            detailsModalInstance.hide();
+
+            document.getElementById('bookingSelectedRoomId').value = suite.id;
+            document.getElementById('summaryRoomName').innerText = suite.name;
+            document.getElementById('summaryRoomPrice').innerText = `$${suite.basePrice} / Night`;
+
+            // Backfill search queries variables into booking sub forms if present
+            const searchIn = document.getElementById('searchCheckIn').value;
+            const searchOut = document.getElementById('searchCheckOut').value;
+            if (searchIn) document.getElementById('bookCheckIn').value = searchIn;
+            if (searchOut) document.getElementById('bookCheckOut').value = searchOut;
+
+            bookingModalInstance.show();
+        }
+
+        function processBookingForm(e) {
+            e.preventDefault();
+            const form = document.getElementById('reservationValidationForm');
+
+            if (!form.checkValidity()) {
+                e.stopPropagation();
+                form.classList.add('was-validated');
+                return;
+            }
+
+            const guestName = document.getElementById('guestName').value;
+            const roomName = document.getElementById('summaryRoomName').innerText;
+
+            alert(`Bespoke Reservation Confirmed!\n\nThank you, ${guestName}. Your premium stay package for the "${roomName}" has been authenticated within our database grid.`);
+            
+            bookingModalInstance.hide();
+            form.reset();
+            form.classList.remove('was-validated');
+        }
+
+        // 5. PREMIUM INTERACTIVE LIGHT/DARK TRANSITION CONTROLLER
+        function toggleLuxuryTheme() {
+            const root = document.documentElement;
+            const nextTheme = root.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-bs-theme', nextTheme);
+            localStorage.setItem('aurelia_theme', nextTheme);
+            updateThemeViewIcons(nextTheme);
+        }
+
+        function initSystemTheme() {
+            const activeTheme = localStorage.getItem('aurelia_theme') || 'light';
+            document.documentElement.setAttribute('data-bs-theme', activeTheme);
+            updateThemeViewIcons(activeTheme);
+        }
+
+        function updateThemeViewIcons(theme) {
+            const icon = document.getElementById('themeIcon');
+            if (theme === 'dark') {
+                icon.className = 'fa-solid fa-sun fs-5 text-warning';
+            } else {
+                icon.className = 'fa-solid fa-moon fs-5';
+            }
+        }
+    </script>
+</body>
+</html>
